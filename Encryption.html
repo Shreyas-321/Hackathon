@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encryption Demo</title>
+  <script>
+    function addSetBtn() {
+      const nameInput = document.getElementById("setInput").value;
+      Encryption(nameInput);
+    }
+
+    function Encryption(name) {
+      const str = ["the", "quick", "brown", "fox", "jumps", "over", "the", "lazy", "dog"];
+      const charArray = name.split('');
+      let builder = [];
+
+      for (let i = 0; i < charArray.length; i++) {
+        for (let j = 0; j < str.length; j++) {
+          const charword = str[j].split('');
+          for (let k = 0; k < charword.length; k++) {
+            if (charArray[i] === charword[k]) {
+              builder.push(k); // matched character
+              builder.push(j + 1);        // word index (1-based)
+              builder.push(',');          // separator
+              j=str.length;
+              break; // stop after first match in word
+            }
+          }
+        }
+      }
+
+     // alert(builder.join(' '));
+     const sp=document.getElementById("iid");
+        sp.innerText=builder.join(' ');
+    }
+  </script>
+</head>
+<body>
+  <h2>Add Item to Set</h2>
+  <input type="text" id="setInput" placeholder="Enter item" />
+  <button onclick="addSetBtn()">Add to Set</button>
+  <div id="iid">
+
+  </div>
+</body>
+</html>
